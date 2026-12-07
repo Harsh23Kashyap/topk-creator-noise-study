@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/topk-creators-beta0.5-n5-K2.json"
+exit 0
+export check PASS beta 0.5, n 5, K 2
+

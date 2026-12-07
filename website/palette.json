@@ -1,0 +1,18 @@
+{"pairs": [
+ {"name": "ink on page (light)", "fg": "#16211f", "bg": "#f4f6f5", "kind": "text"},
+ {"name": "muted on page (light)", "fg": "#4a5754", "bg": "#f4f6f5", "kind": "text"},
+ {"name": "accent text on page (light)", "fg": "#19424c", "bg": "#f4f6f5", "kind": "text"},
+ {"name": "white on accent button (light)", "fg": "#ffffff", "bg": "#19424c", "kind": "text"},
+ {"name": "Gumbel marks on page (light)", "fg": "#5d6663", "bg": "#f4f6f5", "kind": "ui"},
+ {"name": "Gaussian marks on page (light)", "fg": "#19424c", "bg": "#f4f6f5", "kind": "ui"},
+ {"name": "bound line on page (light)", "fg": "#8a3b12", "bg": "#f4f6f5", "kind": "ui"},
+ {"name": "control border on page (light)", "fg": "#5d6663", "bg": "#f4f6f5", "kind": "ui"},
+ {"name": "ink on page (dark)", "fg": "#e3e9e7", "bg": "#101615", "kind": "text"},
+ {"name": "muted on page (dark)", "fg": "#a6b2af", "bg": "#101615", "kind": "text"},
+ {"name": "accent text on page (dark)", "fg": "#7fb7c4", "bg": "#101615", "kind": "text"},
+ {"name": "page on accent button (dark)", "fg": "#101615", "bg": "#7fb7c4", "kind": "text"},
+ {"name": "Gumbel marks on page (dark)", "fg": "#a6b2af", "bg": "#101615", "kind": "ui"},
+ {"name": "Gaussian marks on page (dark)", "fg": "#7fb7c4", "bg": "#101615", "kind": "ui"},
+ {"name": "bound line on page (dark)", "fg": "#e39a6b", "bg": "#101615", "kind": "ui"},
+ {"name": "control border on page (dark)", "fg": "#a6b2af", "bg": "#101615", "kind": "ui"}
+]}

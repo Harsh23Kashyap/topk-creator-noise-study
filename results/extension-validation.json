@@ -1,0 +1,248 @@
+{
+ "validator": "validate/validate_eval.py",
+ "inputs": {
+  "results/eval/poa_eval.json": "d1453bb91994bc38cb5665a5a00842d5d0495134b685ef6979e0c33c891a7e39",
+  "PROTOCOL.md": "fd4eccf84947a15e11214f3ae7f05134489ef3ccd9fbd81b8e6ffea6211e6acf"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "content hash equals the pinned sha256 of the raw file",
+   "ok": true,
+   "detail": "d1453bb91994bc38cb5665a5a00842d5d0495134b685ef6979e0c33c891a7e39"
+  },
+  {
+   "name": "top-level keys",
+   "ok": true,
+   "detail": "['m', 'primary', 'rows', 'seeds']"
+  },
+  {
+   "name": "m = 1000",
+   "ok": true,
+   "detail": "1000"
+  },
+  {
+   "name": "seeds are 100 to 109 in order",
+   "ok": true,
+   "detail": "[100, 101, 102, 103, 104, 105, 106, 107, 108, 109]"
+  },
+  {
+   "name": "28 cells in protocol order (beta, n = 2 to 5, K = 1 to n)",
+   "ok": true,
+   "detail": "28 rows"
+  },
+  {
+   "name": "each cell has both models and exactly seeds 100 to 109",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "560 finite PoA values",
+   "ok": true,
+   "detail": "560 values"
+  },
+  {
+   "name": "PoA >= 1 everywhere (max W / min CCE W)",
+   "ok": true,
+   "detail": "min 1.0250180117669272"
+  },
+  {
+   "name": "stored bound equals 1 + 1/c(beta, K) recomputed",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "Gumbel PoA within the Theorem 1 bound in every cell and seed",
+   "ok": true,
+   "detail": "0 of 280 over"
+  },
+  {
+   "name": "n = 2 cells identical across seeds (sizes 500, 500 every seed)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "name": "K = 1 Gumbel PoA does not depend on beta",
+   "ok": true,
+   "detail": "0 of 40 differ"
+  },
+  {
+   "name": "per-seed d_s matches stored primary",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mean_d matches",
+   "ok": true,
+   "detail": "stored 0.0031512446360517977 recomputed 0.0031512446360517977"
+  },
+  {
+   "name": "sd_d matches",
+   "ok": true,
+   "detail": "stored 0.0012326182785309793 recomputed 0.0012326182785309793"
+  },
+  {
+   "name": "ci95 matches",
+   "ok": true,
+   "detail": "recomputed [0.002269543898271354, 0.004032945373832242]"
+  },
+  {
+   "name": "verdict matches",
+   "ok": true,
+   "detail": "stored tie recomputed tie"
+  },
+  {
+   "name": "margin is 0.02",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "stage 9 reported mean, sd, interval to stated rounding",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "stage 9 bound count 0 of 28",
+   "ok": true,
+   "detail": "0 of 28"
+  },
+  {
+   "name": "mechanism check: K = 1 |d| below 1e-9",
+   "ok": true,
+   "detail": "3.77e-15"
+  },
+  {
+   "name": "sealed files match results/freeze.json hashes",
+   "ok": true,
+   "detail": "7 files"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two rows",
+   "rejected": true,
+   "failed_checks": [
+    "content hash equals the pinned sha256 of the raw file",
+    "28 cells in protocol order (beta, n = 2 to 5, K = 1 to n)"
+   ]
+  },
+  {
+   "name": "reorder: swap two seeds' Gaussian values in a primary cell",
+   "rejected": true,
+   "failed_checks": [
+    "content hash equals the pinned sha256 of the raw file",
+    "per-seed d_s matches stored primary",
+    "sd_d matches",
+    "ci95 matches"
+   ]
+  },
+  {
+   "name": "score change: +0.001 on one Gaussian PoA",
+   "rejected": true,
+   "failed_checks": [
+    "content hash equals the pinned sha256 of the raw file",
+    "per-seed d_s matches stored primary",
+    "mean_d matches",
+    "sd_d matches"
+   ]
+  },
+  {
+   "name": "score change: +0.001 on a non-primary cell",
+   "rejected": true,
+   "failed_checks": [
+    "content hash equals the pinned sha256 of the raw file"
+   ]
+  },
+  {
+   "name": "membership change: drop one seed from a cell",
+   "rejected": true,
+   "failed_checks": [
+    "content hash equals the pinned sha256 of the raw file",
+    "each cell has both models and exactly seeds 100 to 109"
+   ]
+  },
+  {
+   "name": "membership change: drop one cell",
+   "rejected": true,
+   "failed_checks": [
+    "content hash equals the pinned sha256 of the raw file",
+    "28 cells in protocol order (beta, n = 2 to 5, K = 1 to n)"
+   ]
+  },
+  {
+   "name": "label flip: swap gumbel and gaussian in a primary cell",
+   "rejected": true,
+   "failed_checks": [
+    "content hash equals the pinned sha256 of the raw file",
+    "per-seed d_s matches stored primary",
+    "mean_d matches",
+    "sd_d matches"
+   ]
+  },
+  {
+   "name": "label flip: verdict changed",
+   "rejected": true,
+   "failed_checks": [
+    "content hash equals the pinned sha256 of the raw file",
+    "verdict matches"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.0031512446360517977,
+  "primary": {
+   "per_seed_d": [
+    0.0033003714858174473,
+    0.003595026397214133,
+    0.0035413944037931966,
+    0.0024383901426455745,
+    0.0035958970152939473,
+    0.00035730255139809763,
+    0.004633732081351094,
+    0.0034654844174970187,
+    0.002184641467170678,
+    0.004400206398336788
+   ],
+   "mean_d": 0.0031512446360517977,
+   "sd_d": 0.0012326182785309793,
+   "ci95": [
+    0.002269543898271354,
+    0.004032945373832242
+   ],
+   "verdict": "tie"
+  },
+  "secondary": {
+   "bound_hits": 0,
+   "bound_cells": 28,
+   "k_order_rises": 0,
+   "k_order_steps": 20,
+   "beta_order_lower": 10,
+   "beta_order_cells": 10,
+   "k1_equal_across_beta": 4,
+   "k1_rows": 4,
+   "k1_max_abs_d": 3.774758283725532e-15,
+   "per_cell_mean_d_n235": {
+    "beta=0.1,n=2,K=1": 0.0,
+    "beta=0.1,n=2,K=2": -0.0024704861397806255,
+    "beta=0.1,n=3,K=1": 8.881784197001253e-17,
+    "beta=0.1,n=3,K=2": -0.003296036752161746,
+    "beta=0.1,n=3,K=3": -0.00026046148719238715,
+    "beta=0.1,n=5,K=1": 1.554312234475219e-16,
+    "beta=0.1,n=5,K=2": -0.002792227633981992,
+    "beta=0.1,n=5,K=3": 0.0022956376285242054,
+    "beta=0.1,n=5,K=4": 0.006173992625606517,
+    "beta=0.1,n=5,K=5": 0.00902077636123506,
+    "beta=0.5,n=2,K=1": 2.220446049250313e-16,
+    "beta=0.5,n=2,K=2": -0.009532826025804075,
+    "beta=0.5,n=3,K=1": 1.554312234475219e-16,
+    "beta=0.5,n=3,K=2": -0.00498858842896277,
+    "beta=0.5,n=3,K=3": 0.005693188962573825,
+    "beta=0.5,n=5,K=1": -2.4424906541753446e-16,
+    "beta=0.5,n=5,K=2": 0.0010114424944154487,
+    "beta=0.5,n=5,K=3": 0.0009574400081656442,
+    "beta=0.5,n=5,K=4": 0.008199840415533188,
+    "beta=0.5,n=5,K=5": 0.014279064904159932
+   }
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "paper": {
+  "title": "How Bad is Top-K Recommendation under Competing Content Creators?",
+  "version": "arXiv 2302.01971v2",
+  "url": "https://arxiv.org/abs/2302.01971",
+  "pdf_sha256": "a62b3ef9012cb9b7b03aee35575b20dde27e0ff75be65e6e6a0964f0a4b8da91"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Introduction",
+  "2 A Model of Content Creator Competition",
+  "3 Price of Anarchy (Theorem 1 bound, Lemma 1 closed forms, lower bound theorem, no-regret corollary)",
+  "4 Experiments (datasets, metrics, results)",
+  "5 Conclusion and Future Work",
+  "Appendix: The Detailed Experimental Setup"
+ ],
+ "pages_total": 40,
+ "pages_read": 23,
+ "pages_skimmed": 17,
+ "pages_read_list": "1-20, 38-40",
+ "pages_skimmed_list": "21-37 (references and proofs)",
+ "figures_total": 11,
+ "figures_inspected": [
+  "Table: PoA under beta=0.1 (Dataset-1, exact CCE LP)",
+  "Table: PotA under beta=0.1 (Dataset-1, Exp3)",
+  "Table: PoA under beta=0.5 (Dataset-1, exact CCE LP)",
+  "Table: PotA under beta=0.5 (Dataset-1, Exp3)"
+ ],
+ "figures_note": "11 = 5 figures plus 6 tables in the experiments section, counted from the LaTeX source. The four Dataset-1 tables were read as LaTeX source values. The 5 figures (Dataset-2 exposure vs engagement, MovieLens welfare and genre plots) and the 2 MovieLens PotA tables belong to results not reproduced and were not inspected as images.",
+ "code": {
+  "repo": "none released",
+  "commit": "",
+  "license": "not applicable",
+  "files_read": []
+ },
+ "excluded": [
+  {
+   "path": "MovieLens-1m experiments",
+   "reason": "needs trained deep matrix factorization embeddings not released; outside the reproduced result"
+  },
+  {
+   "path": "Dataset-2 exposure vs engagement figures",
+   "reason": "secondary result, not reproduced in the quick package"
+  },
+  {
+   "path": "Appendix proofs, pages 21-37",
+   "reason": "skimmed at express depth; no claim is taken from them"
+  }
+ ],
+ "open_questions": [
+  "Dataset-1 does not state the user count m; the reproduction must pick m and report it.",
+  "The model text says Pr[x_j -> s_i] is proportional to exp(beta*sigma), while Lemma 1 uses exp(sigma/beta); Lemma 1 is consistent with Gumbel scale beta and with the bound values in the tables. Which form the simulation code used is not stated.",
+  "Tie-breaking in the top-K set: the footnote says uniform over tied permutations. With binary sigma in Dataset-1 ties are common. Welfare does not change with the tie-break (tied items add equal terms), but each creator's utility does, so the CCE constraints must use expected utility over tie-breaks.",
+  "Tables report the worst case over 10 instances, not a mean or spread."
+ ]
+}

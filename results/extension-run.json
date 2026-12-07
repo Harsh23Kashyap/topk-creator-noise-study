@@ -1,0 +1,16 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./.venv/bin/python ./scripts/run_eval_with_receipt.py",
+ "started": "2026-12-05T15:27:55+0530",
+ "finished": "2026-12-05T15:31:06+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/eval/poa_eval.json",
+  "results/eval/progress.jsonl",
+  "results/eval/receipts/run_eval.json.gz",
+  "results/logs/eval-run1.log"
+ ],
+ "receipts": 1,
+ "runner_seconds": 25.128,
+ "note": "started is when the job joined the prt heavy queue; the sealed runner itself took 25.1 s (receipt). scripts/run_eval_with_receipt.py is an unsealed wrapper that calls the sealed scripts/run_eval.py once through prt.integrity.run_with_receipt."
+}

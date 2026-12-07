@@ -1,0 +1,38 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked .venv (uv.lock sha256 4e55d6dd...), no new environment build; sealed files copied byte-identical into results/rerun-1/tree (hashes match results/freeze.json); python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONNOUSERSITE=1, XDG_CACHE_HOME pointed at an empty directory",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- /usr/bin/env PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONPATH=<toolkit> XDG_CACHE_HOME=<pkg>/results/rerun-1/nocache <pkg>/.venv/bin/python -B <pkg>/results/rerun-1/tree/scripts/run_eval.py",
+  "python3 -B validate/compare_rerun.py"
+ ],
+ "inputs": {
+  "sealed": "results/eval/poa_eval.json",
+  "rerun": "results/rerun-1/tree/results/eval/poa_eval.json"
+ },
+ "compared": [
+  "m",
+  "seeds",
+  "rows[*].(beta,n,K)",
+  "rows[*].gumbel.*",
+  "rows[*].gaussian.*",
+  "rows[*].bound",
+  "primary.per_seed_d",
+  "primary.mean_d",
+  "primary.sd_d",
+  "primary.ci95",
+  "primary.verdict"
+ ],
+ "excluded_fields": [
+  "progress.jsonl seconds (timings)"
+ ],
+ "tolerances": {
+  "PoA": 1e-06,
+  "primary.mean_d": 1e-06,
+  "verdict": "exact",
+  "keys and seeds": "exact"
+ },
+ "values_compared": 560,
+ "max_abs_poa_difference": 0.0,
+ "matched": true,
+ "differences": []
+}

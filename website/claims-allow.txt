@@ -1,0 +1,5 @@
+# Structural numbers only: publication year, arXiv id, license version, confidence level label
+2023
+2302.01971
+4.0
+95

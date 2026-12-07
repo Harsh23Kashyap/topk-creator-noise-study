@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Top-K recommendation with competing creators: Gumbel against Gaussian user noise</title>
+  <meta name="description" content="A reproduction of the price of anarchy results for top-K recommendation with competing content creators, and a test of the same game under Gaussian user noise.">
+  <script type="module" crossorigin src="/topk-creator-noise-study/assets/main-BDHtrpyC.js"></script>
+  <link rel="stylesheet" crossorigin href="/topk-creator-noise-study/assets/main-DDRbRrYj.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent reproduction and extension</p>
+    <h1>Does the price of anarchy bound for top-K recommendation depend on Gumbel user noise?</h1>
+  </header>
+  <main id="main">
+    <div class="split">
+      <section class="lead" aria-labelledby="q-head">
+        <h2 id="q-head">The question</h2>
+        <p>Content creators compete for the K slots a recommender shows each user. When every creator chases its own exposure, how much total user welfare is lost compared with the best arrangement? That loss is the price of anarchy (PoA), the ratio of the best welfare to the worst equilibrium welfare.</p>
+        <h3>What the paper showed, under Gumbel user noise</h3>
+        <p>Yao, Li, Nekipelov, Wang and Xu prove that when users pick among the shown items with Gumbel noise of scale beta, PoA is at most 1 + 1/c(beta, K), so the loss stays bounded. They leave open whether the bound needs the Gumbel form.</p>
+        <h3>What we found, Gaussian noise on the paper's Dataset-1 at n = 4</h3>
+        <p class="verdict">A tie. Averaged over beta in {0.1, 0.5} and K in {2, 3, 4}, PoA under Gaussian noise minus PoA under Gumbel noise is 0.00315 over 10 instances, 95% interval [0.00227, 0.00403], inside the registered margin of plus or minus 0.02.</p>
+        <h3>Control: the paper's Gumbel model on the same instances</h3>
+        <p>The worst Gumbel PoA over 10 seeds in the 6 primary cells runs from 1.08 to 1.51, and Gumbel PoA stays under the Theorem 1 bound in 280 of 280 cell and seed pairs.</p>
+        <h3>Saved example: beta = 0.5, n = 5, K = 2, Gaussian noise</h3>
+        <p>This is the Gaussian cell with K at least 2 that comes closest to the bound: worst PoA 1.341 against a bound of 1.765. The application opens on it.</p>
+        <p><a class="action" href="#app-head">Inspect and export this cell</a></p>
+      </section>
+
+      <section class="tool" aria-labelledby="app-head">
+        <h2 id="app-head">Compare the two noise models in one setting</h2>
+        <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+        <div id="error" hidden>
+          <p>The saved results could not be loaded. Check the connection, then try again.</p>
+          <button id="retry" type="button">Retry</button>
+        </div>
+        <div id="app" hidden></div>
+      </section>
+    </div>
+
+    <section class="more" aria-labelledby="more-head">
+      <h2 id="more-head">The paper, our reproduction and our extension</h2>
+
+      <details>
+        <summary>The paper: the top-K game and its Gumbel bound</summary>
+        <p>Each creator picks one piece of content. A recommender ranks content by relevance to each user and shows the top K. The user then picks one shown item, with Gumbel noise of scale beta added to each relevance score, and a creator's payoff is how often it is picked. The paper shows that the resulting game always has equilibria, and that the welfare of any coarse correlated equilibrium is within a factor 1 + 1/c(beta, K) of the best possible welfare (Theorem 1). Its Synthetic Dataset-1 has users in clusters with binary relevance, and its tables report PoA from an exact linear program over coarse correlated equilibria.</p>
+      </details>
+
+      <details>
+        <summary>Our reproduction: the paper's Gumbel model on Dataset-1, n = 2 to 5</summary>
+        <p>No code was released, so we wrote the welfare formulas, the creator utilities and the linear program from the paper and ran them on development seeds. Our reimplementation matches the paper's ordering and bound checks, but 4 of 28 cells, all at n = 5, sit more than 0.10 below the reported values (for example 1.540 against 1.72 at beta = 0.1, K = 1). Every n of 4 or less cell is within 0.05.</p>
+        <p>The 4 cells at n = 5 include K = 1 cells, where noise plays no part, so we read the gap as a difference in instance draws: the paper gives neither its seeds nor its user count. We make no level claim at n = 5.</p>
+      </details>
+
+      <details>
+        <summary>Our extension: Gaussian user noise at matched variance, Dataset-1</summary>
+        <p>We kept the game, the dataset recipe and the linear program and replaced the Gumbel noise with Gaussian noise of the same variance. The primary test was registered and sealed before the run.</p>
+        <ul>
+          <li>At n = 4 the paired difference, Gaussian minus Gumbel, is above 0 in 10 of 10 seeds, from 0.00036 to 0.00463, with sd 0.00123.</li>
+          <li>0 of 28 Gaussian cells have a worst PoA at or above 1 + 1/c(beta, K).</li>
+          <li>Under Gaussian noise, 0 of 20 K steps raise the worst PoA by more than 0.02, and 10 of 10 cells with K of 2 or more are lower at beta = 0.5 than at beta = 0.1.</li>
+          <li>At K = 1, where noise plays no role, the largest difference over 8 cells is 3.8e-15, under the registered 1e-9.</li>
+          <li>At n = 2, 3 and 5, the per-cell mean difference ranges from -0.0095 (beta = 0.5, n = 2, K = 2) to 0.0143 (beta = 0.5, n = 5, K = 5). These are descriptive, with no test.</li>
+        </ul>
+        <p>A tie means the Gumbel closed form is not what keeps PoA at these levels on Dataset-1. It is not a proof that Theorem 1 holds under Gaussian noise.</p>
+      </details>
+
+      <details>
+        <summary>What the application does</summary>
+        <p>Pick beta, n and K. The ruler runs from PoA 1 to the Theorem 1 bound for that cell. Hollow squares are the 10 instances under Gumbel noise and filled circles the same 10 instances under Gaussian noise. The table lists each instance and the paired difference. Export saves the cell with the data hash and claim ids, and the bundled checker in tools/check_export.py confirms an export matches the published data exactly.</p>
+      </details>
+
+      <details>
+        <summary>Methods and limits</summary>
+        <ul>
+          <li>One synthetic dataset with binary relevance, n = 2 to 5 creators, 10 instances per cell.</li>
+          <li>Variance matching is one way to set the Gaussian scale. Other scalings were not tried.</li>
+          <li>Not run: an independent rebuild of the Gaussian integral and LP for one n = 3 cell, n = 6 and above, Dataset-2, MovieLens and the Exp3 tables.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>Evidence and rerun</summary>
+        <p>A separate validator recomputed the primary result and every count from the raw output file. A clean rerun of the sealed code reproduced 560 of 560 PoA values with maximum difference 0.0. The values in the application come from that validated file, and a build check compares each one back.</p>
+      </details>
+
+      <details>
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>Yao, Li, Nekipelov, Wang, Xu. How Bad is Top-K Recommendation under Competing Content Creators? ICML 2023. <a href="https://arxiv.org/abs/2302.01971">arXiv 2302.01971</a>, arXiv non-exclusive distribution license.</li>
+          <li>No code was released with the paper. All code here is our own.</li>
+          <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of How Bad is Top-K Recommendation under Competing Content Creators?; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/topk-creator-noise-study">Source and supplied research evidence</a></p></body>
+</html>

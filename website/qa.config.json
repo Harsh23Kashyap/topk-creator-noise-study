@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["topk-creators-cell"],
+  "steps": [
+    {"name": "pick beta 0.1", "actions": [{"select": ["#beta", "0.1"]}], "expect": [{"text": ["#result", "beta 0.1, n 5, K 2"]}]},
+    {"name": "pick n 4 and K 3", "actions": [{"select": ["#n", "4"]}, {"select": ["#K", "3"]}], "expect": [{"text": ["#result", "n 4, K 3"]}, {"count": ["tbody tr", 10]}]},
+    {"name": "open the extension", "actions": [{"click": "details:nth-of-type(3) summary"}], "expect": [{"visible": "details:nth-of-type(3) ul"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 5
+}
