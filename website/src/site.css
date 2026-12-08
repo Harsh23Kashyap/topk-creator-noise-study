@@ -75,3 +75,5 @@ details li { margin-bottom: 8px; }
 
 footer { border-top: 1px solid var(--line); padding-block: 24px 48px; color: var(--muted); font-size: 0.9375rem; }
 footer p { margin: 0 0 4px; }
+
+:focus-visible { outline-color: var(--ink); }
