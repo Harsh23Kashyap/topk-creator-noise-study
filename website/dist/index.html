@@ -14,7 +14,7 @@
     <p class="kicker">Independent reproduction and extension</p>
     <h1>Does changing the noise distribution change the top-K welfare gap?</h1>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <div class="split">
       <section class="lead" aria-labelledby="q-head">
         <h2 id="q-head">The question</h2>
@@ -69,12 +69,12 @@
       </details>
 
       <details>
-        <summary>What the application does</summary>
+        <summary>Choose a setting and export the welfare comparison</summary>
         <p>Pick beta, n and K. The ruler runs from PoA 1 to the Theorem 1 bound for that cell. Hollow squares are the 10 instances under Gumbel noise and filled circles the same 10 instances under Gaussian noise. The table lists each instance and the paired difference. Export saves the cell with the data hash and claim ids, and the bundled checker in tools/check_export.py confirms an export matches the published data exactly.</p>
       </details>
 
       <details>
-        <summary>Methods and limits</summary>
+        <summary>How the simulations were run and what they cover</summary>
         <ul>
           <li>One synthetic dataset with binary relevance, n = 2 to 5 creators, 10 instances per cell.</li>
           <li>Variance matching is one way to set the Gaussian scale. Other scalings were not tried.</li>
