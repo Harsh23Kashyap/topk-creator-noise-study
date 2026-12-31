@@ -52,7 +52,7 @@ scripts/run_eval.py refuses to overwrite results/eval/poa_eval.json, so a rerun 
 
 Our code is MIT licensed (LICENSE). Dependencies and the paper are listed in DATA_AND_LICENSES.md and THIRD_PARTY_NOTICES.md.
 
-This is an independent study written with AI assistance. It is not affiliated with or endorsed by the paper's authors or their institutions.
+This is an independent study. It is not affiliated with or endorsed by the paper's authors or their institutions.
 
 ## Running the scripts from this repository
 
