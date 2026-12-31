@@ -1,5 +1,7 @@
 # Top-K recommendation under Gumbel and Gaussian user noise
 
+[Open the interactive study](https://harsh23kashyap.github.io/topk-creator-noise-study/)
+
 This package reproduces and extends one result from Yao, Li, Nekipelov, Wang and Xu, "How Bad is Top-K Recommendation under Competing Content Creators?" (ICML 2023, arXiv 2302.01971v2). The paper bounds the price of anarchy (PoA) of the creator competition game by 1 + 1/c(beta, K) when users choose among the top K items with Gumbel noise (Theorem 1). Its Open Question 1 asks about other noise, such as Gaussian.
 
 ## Question
