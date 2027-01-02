@@ -60,7 +60,7 @@ function drawStrip(host: HTMLElement, cell: Cell, highlight: number | null): voi
   for (const v of [1, (1 + cell.bound) / 2, cell.bound]) {
     s.append(svg("line", { x1: x(v), x2: x(v), y1: 180, y2: 186, class: "axis" }));
     const anchor = v === 1 ? "start" : v === cell.bound ? "end" : "middle";
-    const t = svg("text", { x: x(v), y: 218, "text-anchor": anchor, class: "tick" });
+    const t = svg("text", { x: x(v), y: 218, "text-anchor": anchor, class: v === 1 ? "tick axis-start" : "tick" });
     t.textContent = fmt(v);
     s.append(t);
   }
@@ -81,7 +81,8 @@ function drawStrip(host: HTMLElement, cell: Cell, highlight: number | null): voi
       s.append(mark);
     });
   }
-  host.replaceChildren(s);
+  const phoneBound = el("p", { class: "phone-bound" }, `PoA scale starts at 1. The vertical line marks the bound at ${fmt(cell.bound)}.`);
+  host.replaceChildren(s, phoneBound);
 }
 
 function render(data: StudyData): void {

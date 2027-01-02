@@ -77,3 +77,11 @@ footer { border-top: 1px solid var(--line); padding-block: 24px 48px; color: var
 footer p { margin: 0 0 4px; }
 
 :focus-visible { outline-color: var(--ink); }
+
+.phone-bound { display: none; }
+
+@media (max-width: 40rem) {
+  #strip .tick:not(.axis-start) { display: none; }
+  #strip .row-label, #strip .axis-start { font-size: 30px; }
+  .phone-bound { display: block; font-size: 0.875rem; margin: 0.375rem 0; }
+}
